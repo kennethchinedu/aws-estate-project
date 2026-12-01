@@ -8,13 +8,12 @@
         "cloudtrail:StopLogging",
         "cloudtrail:DeleteTrail",
         "cloudtrail:UpdateTrail",
-        "cloudtrail:PutEventSelectors",
-        "cloudtrail:DeleteEventDataStore",
-        "cloudtrail:StopEventDataStoreIngestion",
-        "cloudtrail:UpdateEventDataStore"
-        
+        "cloudtrail:PutEventSelectors"
       ],
-      "Resource": "*",
+      "Resource": [
+        "arn:aws:cloudtrail:*:*:trail/aws-controltower-*",
+        "arn:aws:cloudtrail:*:*:trail/security-*"
+      ],
       
       "Condition": {
         "ArnNotLike": {
